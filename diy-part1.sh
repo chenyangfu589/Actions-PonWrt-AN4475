@@ -35,7 +35,7 @@ ADD_OWQ_WOL=true       # luci-app-owq-wol（网络唤醒，依赖 etherwake）
 ADD_WATCHDOG=true      # luci-app-watchdog（看门狗，包在子目录，需特殊处理）
 ADD_TASKPLAN=true      # luci-app-taskplan（定时任务）
 ADD_OAF=true           # luci-app-oaf（应用过滤，含内核模块，高风险）
-ADD_LUCI_APP=true       # qwe-qaq/luci-app 仓库（monorepo）
+ADD_LUCI_APP=true       # chenyangfu589/luci-app 仓库（monorepo）
                         #   ├─ luci-app-natmode     NAT 类型三选一（网络 → NAT 类型）
                         #   ├─ luci-app-pon-status  PON 光模块卡片（概览页「系统」下一格）
                         #   ├─ luci-app-igmpproxy    IGMP Proxy 组播代理 Web 界面
@@ -83,15 +83,15 @@ clone() {  # clone <url> <dir> [branch]
   return 1
 }
 # =========================================================
-# qwe-qaq/luci-app —— monorepo，五个 LuCI 插件：
+# chenyangfu589/luci-app —— monorepo，五个 LuCI 插件：
 #   luci-app-natmode / luci-app-pon-status / luci-app-igmpproxy /
 #   luci-app-ledpanel / luci-app-fttr-bootsel
 # =========================================================
 if [ "$ADD_LUCI_APP" = "true" ]; then
-  LUCI_APP_URL="https://github.com/qwe-qaq/luci-app"
+  LUCI_APP_URL="https://github.com/chenyangfu589/luci-app"
   LUCI_APP_TMP="$(mktemp -d)/luci-app"
   if ! clone "$LUCI_APP_URL" "$LUCI_APP_TMP" main; then
-    echo "::error::qwe-qaq/luci-app 拉取失败，natmode / pon-status / igmpproxy / ledpanel / fttr-bootsel 会被 defconfig 剔除"
+    echo "::error::chenyangfu589/luci-app 拉取失败，natmode / pon-status / igmpproxy / ledpanel / fttr-bootsel 会被 defconfig 剔除"
     exit 1
   fi
   for p in luci-app-natmode luci-app-pon-status luci-app-igmpproxy luci-app-ledpanel luci-app-fttr-bootsel; do
@@ -511,7 +511,7 @@ if [ "$ADD_AIROHA_NPU" = "true" ] && [ ! -d "$PKG_DIR/luci-app-airoha-npu" ]; th
   echo "::error::luci-app-airoha-npu 未拉到，config 里的 =y 会被 defconfig 剔除"
   exit 1
 fi
-# natmode / pon-status / igmpproxy 来自 qwe-qaq/luci-app（config 里也是 =y）
+# natmode / pon-status / igmpproxy 来自 chenyangfu589/luci-app（config 里也是 =y）
 for p in luci-app-natmode luci-app-pon-status luci-app-igmpproxy; do
   if [ "$ADD_LUCI_APP" = "true" ] && [ ! -d "$PKG_DIR/$p" ]; then
     echo "::error::$p 未拉到，config 里的 =y 会被 defconfig 剔除"
