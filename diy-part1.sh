@@ -88,7 +88,7 @@ clone() {  # clone <url> <dir> [branch]
 #   luci-app-ledpanel / luci-app-fttr-bootsel
 # =========================================================
 if [ "$ADD_LUCI_APP" = "true" ]; then
-  LUCI_APP_URL="https://github.com/qwe-qaq/luci-app"  # TODO: 切回 chenyangfu589/luci-app（仓库建好后）
+  LUCI_APP_URL="https://github.com/chenyangfu589/luci-app"
   LUCI_APP_TMP="$(mktemp -d)/luci-app"
   if ! clone "$LUCI_APP_URL" "$LUCI_APP_TMP" main; then
     echo "::error::chenyangfu589/luci-app 拉取失败，natmode / pon-status / igmpproxy / ledpanel / fttr-bootsel 会被 defconfig 剔除"
